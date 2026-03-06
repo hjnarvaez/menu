@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página institucional para lectura y aceptación de consentimiento informado." />
+  <title>Consentimiento Informado | Institución</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="encabezado-institucional" role="banner">
+    <div class="franja-superior" aria-hidden="true"></div>
+    <div class="encabezado-contenido contenedor">
+      <div class="bloque-identidad" aria-label="Identidad institucional">
+        <!-- Insertar aquí el logo -->
+        <div class="logo-placeholder" role="img" aria-label="Espacio reservado para el logotipo institucional">
+          LOGO
+        </div>
+        <div class="texto-identidad">
+          <!-- Reemplazar aquí el nombre de la institución -->
+          <p class="nombre-institucion">Institución Educativa Nacional</p>
+          <h1>Consentimiento Informado</h1>
+          <p class="subtitulo">Lectura, aceptación y registro</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor" role="main">
+    <section class="panel-consentimiento" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Formulario de consentimiento</h2>
+      <p class="descripcion-panel">
+        Lea atentamente el siguiente documento. Para continuar, complete los datos solicitados, marque la casilla de aceptación y presione <strong>Aceptar</strong>.
+      </p>
+
+      <form id="formConsentimiento" class="formulario-consentimiento" novalidate>
+        <fieldset class="grupo-datos">
+          <legend>Datos de identificación</legend>
+
+          <div class="campos-grid">
+            <div class="campo-formulario">
+              <label for="nombreCompleto">Nombre completo</label>
+              <input type="text" id="nombreCompleto" name="nombreCompleto" autocomplete="name" required />
+              <small class="error" id="errorNombre" aria-live="polite"></small>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="identificacion">Número de identificación / cédula</label>
+              <input type="text" id="identificacion" name="identificacion" inputmode="numeric" required />
+              <small class="error" id="errorIdentificacion" aria-live="polite"></small>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" autocomplete="email" required />
+              <small class="error" id="errorCorreo" aria-live="polite"></small>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" required />
+              <small class="error" id="errorFecha" aria-live="polite"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <section class="bloque-texto-legal" aria-labelledby="titulo-legal">
+          <h3 id="titulo-legal">Texto del consentimiento informado</h3>
+          <div class="texto-scroll" tabindex="0" aria-label="Documento de consentimiento informado con desplazamiento">
+            <!-- Reemplazar aquí el texto legal definitivo -->
+            <h4>1. Introducción</h4>
+            <p>
+              El presente Consentimiento Informado tiene como finalidad informar de manera clara y transparente sobre el tratamiento de los datos personales y la participación en los procesos institucionales asociados. Antes de aceptar, usted debe leer cuidadosamente cada apartado y resolver cualquier duda con la entidad responsable.
+            </p>
+
+            <h4>2. Finalidad del tratamiento</h4>
+            <p>
+              La información recopilada será utilizada exclusivamente para fines académicos, administrativos y de gestión institucional, incluyendo validación de identidad, actualización de registros, comunicaciones oficiales y mejora de servicios orientados a la comunidad.
+            </p>
+
+            <h4>3. Datos recopilados</h4>
+            <p>
+              La institución podrá recopilar datos de identificación, contacto y trazabilidad del consentimiento, tales como nombre completo, número de identificación, correo electrónico, fecha y evidencia de aceptación expresa de este documento.
+            </p>
+
+            <h4>4. Base de consentimiento</h4>
+            <p>
+              El tratamiento de la información se realiza sobre la base de su autorización libre, previa, expresa e informada. Usted podrá revocar este consentimiento en los términos que establezca la normativa vigente y los procedimientos institucionales definidos para tal fin.
+            </p>
+
+            <h4>5. Confidencialidad</h4>
+            <p>
+              La institución adopta medidas técnicas, administrativas y organizativas razonables para proteger los datos personales frente a acceso no autorizado, pérdida, alteración o divulgación indebida. El acceso a la información estará restringido al personal autorizado y bajo deber de reserva.
+            </p>
+
+            <h4>6. Derechos del titular</h4>
+            <p>
+              Como titular de los datos, usted puede ejercer sus derechos de acceso, rectificación, actualización, supresión y demás derechos aplicables según la legislación vigente. Para ello, podrá presentar su solicitud por los canales oficiales de atención de la institución.
+            </p>
+
+            <h4>7. Aceptación</h4>
+            <p>
+              Al marcar la casilla de aceptación y presionar el botón correspondiente, usted declara haber leído, comprendido y aceptado íntegramente el contenido del presente Consentimiento Informado.
+            </p>
+          </div>
+        </section>
+
+        <div class="zona-aceptacion">
+          <div class="campo-checkbox">
+            <input type="checkbox" id="aceptaConsentimiento" name="aceptaConsentimiento" />
+            <label for="aceptaConsentimiento">He leído, comprendido y acepto el contenido del consentimiento informado.</label>
+          </div>
+          <small class="error" id="errorAceptacion" aria-live="polite"></small>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="button" id="btnDescargar" class="btn btn-secundario">Descargar PDF</button>
+          <button type="submit" id="btnAceptar" class="btn btn-primario" disabled>Aceptar</button>
+        </div>
+
+        <div id="mensajeConfirmacion" class="mensaje-confirmacion" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie-institucional" role="contentinfo">
+    <div class="contenedor pie-contenido">
+      <!-- Reemplazar aquí el nombre de la institución -->
+      <p><strong>Institución Educativa Nacional</strong> · <span id="anioActual"></span></p>
+      <p>Todos los datos personales serán tratados con confidencialidad conforme a la normativa vigente.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
